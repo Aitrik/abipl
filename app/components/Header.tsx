@@ -52,9 +52,9 @@ export default function Header() {
               className="block text-lg font-bold uppercase tracking-wide text-white sm:text-xl"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "0.08em" }}
             >
-              SUJALA
+              APPHIA BARTER
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.25em] text-white/70">
+            <span className="block text-[10px] uppercase tracking-[0.25em] text-white/80">
               Let&apos;s Go Healthy
             </span>
           </span>
@@ -75,9 +75,11 @@ export default function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <Button href="/distributor" size="sm" className="hidden lg:inline-flex">
-          Become a Distributor
-        </Button>
+        <div className="hidden lg:block">
+          <Button href="/distributor" size="sm">
+            Become a Distributor
+          </Button>
+        </div>
 
         {/* Mobile menu toggle */}
         <button
@@ -85,7 +87,7 @@ export default function Header() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white/10 lg:hidden"
+          className="flex h-10 w-10 items-center bg-white/20 justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white/10 lg:hidden"
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
