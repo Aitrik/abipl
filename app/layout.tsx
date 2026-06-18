@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
+import WhatsAppWidget from "./components/WhatsappWidget";
 
 export const metadata: Metadata = {
   title: "SUJALA — Let's Go Healthy",
@@ -26,6 +28,7 @@ export default function RootLayout({
       <body className="min-h-full">
         <Header />
         {children}
+        <Footer/>
       </body>
     </html>
   );

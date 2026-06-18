@@ -40,22 +40,16 @@ export default function About() {
       id="about"
       className="relative overflow-hidden py-10 md:py-16"
     >
-      {/* soft decorative blobs */}
-      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#8BC34A]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#2F6B2F]/10 blur-3xl" />
-
+      
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Text column */}
         <div>
-          <span
-            className="inline-block text-sm font-semibold uppercase"
-            style={{ color: "#D4AF37", letterSpacing: "0.18em" }}
-          >
-            About the Company
-          </span>
+           <span className="mb-3 inline-flex rounded-full  border border-[#2f6b2f] px-4 py-1.5 text-sm font-medium text-green-800">
+             About Us
+            </span>
 
           <h2
-            className="mt-4 text-3xl leading-tight text-[#2F6B2F] sm:text-4xl lg:text-[2.75rem]"
+            className="text-3xl leading-tight text-[#2F6B2F] sm:text-4xl lg:text-[2.75rem]"
             style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}
           >
             Crafting wholesome{" "}
@@ -146,9 +140,9 @@ export default function About() {
 
         {/* Image column */}
         <div className="relative">
-          <div className="relative overflow-hidden rounded-3xl bg-white p-4">
+          <div className="relative overflow-hidden rounded-3xl">
             <Image
-              src="/images/about/about.png"
+              src="/images/about/about-home.png"
               alt="SUJALA — from our fields to your table"
               width={600}
               height={400}

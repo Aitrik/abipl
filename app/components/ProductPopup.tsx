@@ -49,26 +49,7 @@ export default function ProductPopup({
     return () => clearTimeout(t);
   }, [product]);
 
-  // Lock body scroll + close on Escape while open.
-  useEffect(() => {
-    if (!product) return;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-    // Compensate for the removed scrollbar so content doesn't shift.
-    const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    if (scrollbarW > 0) document.body.style.paddingRight = `${scrollbarW}px`;
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose?.();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [product, onClose]);
 
   if (!mounted || !data) return null;
   const p = data;
@@ -93,7 +74,7 @@ export default function ProductPopup({
         role="dialog"
         aria-modal="true"
         aria-label={`${p.name} details`}
-        className="relative w-[min(440px,100%)] max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-black/5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative w-[min(440px,100%)] max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-black/5"
         style={{
           opacity: shown ? 1 : 0,
           transform: shown ? "scale(1) translateY(0)" : "scale(0.94) translateY(12px)",

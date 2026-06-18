@@ -145,10 +145,7 @@ export default function Products() {
         {/* Header */}
         <div className="flex items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <span
-              className="inline-block text-sm font-semibold uppercase"
-              style={{ color: "#D4AF37", letterSpacing: "0.18em" }}
-            >
+             <span className="mb-3 inline-flex rounded-full  border border-[#2f6b2f] px-4 py-1.5 text-sm font-medium text-green-800">
               Our Products
             </span>
             <h2

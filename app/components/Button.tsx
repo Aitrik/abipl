@@ -34,7 +34,7 @@ const cn = (...parts: Array<string | false | undefined>) =>
   parts.filter(Boolean).join(" ");
 
 const base =
-  "group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-wide " +
+  "group relative inline-flex items-center justify-center overflow-hidden rounded-full cursor-pointer font-semibold tracking-wide " +
   "transition-[transform,background-color,box-shadow,color] duration-300 ease-out " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white/20 " +
   "active:scale-[0.97] active:transition-none " +

@@ -10,8 +10,6 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Products", href: "/products" },
-  { label: "Manufacturing", href: "/manufacturing" },
-  { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -28,15 +26,14 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[100] transition-colors duration-300 ${
-        scrolled || menuOpen
-          ? "bg-[#16280f]/90 backdrop-blur-md shadow-lg shadow-black/20"
-          : "bg-transparent"
-      }`}
+      className={`fixed inset-x-0 top-0 z-[100] transition-colors duration-300 ${scrolled || menuOpen
+        ? "bg-[#16280f]/90 backdrop-blur-md shadow-lg shadow-black/20"
+        : "bg-transparent"
+        }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-8">
         {/* Brand */}
-        <a href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-1 shadow-sm sm:h-11 sm:w-11">
             <Image
               src="/images/abipl_logo.webp"
@@ -58,27 +55,66 @@ export default function Header() {
               Let&apos;s Go Healthy
             </span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="group relative text-sm font-medium text-white/85 transition-colors hover:text-white"
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-[#8BC34A] transition-all duration-300 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden lg:block">
-          <Button href="/distributor" size="sm">
-            Become a Distributor
-          </Button>
+        <div className="hidden items-center gap-3 lg:flex">
+             <a
+              href="https://wa.me/917890664415"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 transition-all hover:bg-[#8BC34A]"
+            >
+              <Image
+                src="/images/social/WhatsApp.webp"
+                alt="Instagram"
+                width={20}
+                height={20}
+              />
+            </a>
+          <a
+            href="https://www.instagram.com/sujalaofficial/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 transition-all hover:bg-[#8BC34A]"
+          >
+            <Image
+              src="/images/social/instagram.svg"
+              alt="Instagram"
+              width={20}
+              height={20}
+              className="object-contain"
+            />
+          </a>
+
+          <a
+            href="https://www.facebook.com/Sujala-113573811653449"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 transition-all hover:bg-[#8BC34A]"
+          >
+            <Image
+              src="/images/social/facebook.svg"
+              alt="Facebook"
+              width={20}
+              height={20}
+              className="object-contain"
+            />
+          </a>
         </div>
 
         {/* Mobile menu toggle */}
@@ -95,9 +131,8 @@ export default function Header() {
 
       {/* Mobile menu panel */}
       <div
-        className={`overflow-hidden border-t border-white/10 bg-[#16280f]/95 backdrop-blur-md transition-[max-height,opacity] duration-300 lg:hidden ${
-          menuOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`overflow-hidden border-t border-white/10 bg-[#16280f]/95 backdrop-blur-md transition-[max-height,opacity] duration-300 lg:hidden ${menuOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+          }`}
       >
         <nav className="flex flex-col px-4 py-4">
           {NAV_LINKS.map((link) => (
@@ -110,14 +145,48 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Button
-            href="/distributor"
-            fullWidth
-            onClick={() => setMenuOpen(false)}
-            className="mt-4"
-          >
-            Become a Distributor
-          </Button>
+          <div className="mt-4 flex items-center justify-center gap-4">
+            <a
+              href="https://wa.me/917890664415"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-2"
+            >
+              <Image
+                src="/images/social/WhatsApp.webp"
+                alt="Instagram"
+                width={20}
+                height={20}
+              />
+            </a>
+            <a
+              href="https://www.instagram.com/sujalaofficial/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-2"
+            >
+              <Image
+                src="/images/social/instagram.svg"
+                alt="Instagram"
+                width={20}
+                height={20}
+              />
+            </a>
+
+            <a
+              href="https://www.facebook.com/Sujala-113573811653449"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 p-2"
+            >
+              <Image
+                src="/images/social/facebook.svg"
+                alt="Facebook"
+                width={20}
+                height={20}
+              />
+            </a>
+          </div>
         </nav>
       </div>
     </header>
